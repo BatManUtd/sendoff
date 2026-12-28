@@ -32,10 +32,11 @@ Keep the brand in one file, `sendoff-brand.json`, in the working folder. The `de
 }
 ```
 
+- `bg` is the page color in the design files, and `pop` is the bright one.
 - `accent` is for buttons and links. `deep` is a dark shade for headlines and dark grounds, `bg` a pale one for the page behind, `pop` a bright one for a single highlight. Only `accent` is needed.
 - `font` is `clean` (Arial), `classic` (Georgia) or `friendly` (Verdana). Inboxes rarely load a company's own font, so pick the nearest and say so.
 - Logos need an https link to a PNG, JPG or GIF.
-- `avoid` also takes a plain word, such as `"synergy"`, when there is nothing to say in its place. The build script warns when one of these words is in an email.
+- `avoid` also takes a plain word, such as `"synergy"`, when there is nothing to say in its place.
 - `examples` are lines the company really used.
 
 ## Use it

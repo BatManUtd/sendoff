@@ -10,7 +10,7 @@ Say what your email is about, and see it in ten designs side by side with your o
 - **Fit your email tool.** The HTML carries the right tags for names and unsubscribe links in Klaviyo, Mailchimp, HubSpot, SendGrid, Brevo and Marketo. Any other tool works with a plain version.
 - **Put a video in an email.** Inboxes do not play video, so the email shows a picture that opens the page where your video plays.
 - **Stay on brand.** Keep your colors, logo, footer, tone and words to avoid in one file that every design follows. One color is enough to start.
-- **Check before you send.** Find missing unsubscribe links, dead links, unfinished text, wrong merge tags, dates on the wrong weekday, faint text and more, in any HTML email.
+- **Check before you send.** Claude goes through a list of what breaks emails: missing unsubscribe links, empty links, unfinished text, wrong merge tags, dates on the wrong weekday, faint text and more, in any HTML email.
 
 ## Try it
 
@@ -25,13 +25,13 @@ Sendoff designs and checks emails. It does not send them, hold contact lists or 
 
 ## What it runs and what happens to your data
 
-The plugin has three skills and two Python scripts, `build.py` and `check.py`. They use only Python's standard library (3.8 or newer). Claude runs them on the email in your working folder, and they write HTML files there. The scripts make no network requests, install nothing, and collect nothing. There is no account, no server and no tracking.
+Nothing runs. The plugin is three skills written in plain Markdown: instructions for Claude, ten ready-made designs and a list of email tool tags. It has no scripts, no server, no account and no tracking, and it sends nothing anywhere. Claude writes the email in your own chat or folder.
 
 Pictures and logos in an email load from the links that you give, as in any email.
 
 ## Early version
 
-This is version 0.1.0, built in the open. Tell me what you'd change and which email tool is missing by opening an issue in this repository.
+This is version 0.2.0, built in the open. Tell me what you'd change and which email tool is missing by opening an issue in this repository.
 
 ## License
 

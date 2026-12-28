@@ -1,24 +1,69 @@
 # Email tools
 
-What `--provider` changes: the tags for names, for the unsubscribe link and for email settings. Menus move, so if a step below is not there, look for a way to paste custom HTML.
+Every design uses five plain fields. Swap each for the person's email tool's own tag before you hand over the HTML, in the subject and preview text too.
 
-| Tool | Where the HTML goes | Good to know |
-| - | - | - |
-| Klaviyo | A new template or campaign, HTML editor | Names have a fallback word in the tag itself. |
-| Mailchimp | A new template, code your own, paste in code | Names use an if and else tag, so nobody sees a gap. Mailchimp also wants the audience's own address. `*|LIST:ADDRESSLINE|*` prints it. |
-| HubSpot | Design tools, a new HTML file for email | The footer uses the address in HubSpot's settings, because HubSpot refuses a coded template without it. Set the word for a missing name in HubSpot. |
-| SendGrid | A new marketing design, code editor | The unsubscribe tags are for Marketing Campaigns. For the email API, use SendGrid's own group tags instead. |
-| Brevo | A new template, paste your code | Set the word for a missing name in Brevo. |
-| Marketo | A new email template, HTML | Names carry a default in the token itself. |
+In these tags, "there" is the word shown when the first name is missing.
 
-## Another tool
+### Klaviyo
 
-Build with `--provider generic`. It leaves these five, for the person to swap for their tool's own tags:
+- `{{first_name}}`: `{{ first_name|default:'there' }}`
+- `{{last_name}}`: `{{ last_name|default:'' }}`
+- `{{company}}`: no standard tag
+- `{{unsubscribe_url}}`: `{% unsubscribe_link %}`
+- `{{preferences_url}}`: `{% manage_preferences_link %}`
 
-`{{first_name}}`, `{{last_name}}`, `{{company}}`, `{{unsubscribe_url}}`, `{{preferences_url}}`
+### Mailchimp
 
-If the person tells you the tool's tags, replace all five in `email.html` and check it again. Never guess a tag. A wrong one reaches readers as code, and a wrong unsubscribe tag leaves them no way out.
+- `{{first_name}}`: `*|IF:FNAME|**|FNAME|**|ELSE:|*there*|END:IF|*`
+- `{{last_name}}`: `*|LNAME|*`
+- `{{company}}`: no standard tag
+- `{{unsubscribe_url}}`: `*|UNSUB|*`
+- `{{preferences_url}}`: `*|UPDATE_PROFILE|*`
 
-## Subject and preview text
+### HubSpot
 
-Most tools ask for these in their own fields, not in the HTML, so give them to the person on their own lines. `build.py` prints both with the tool's own tags.
+- `{{first_name}}`: `{{ contact.firstname }}`
+- `{{last_name}}`: `{{ contact.lastname }}`
+- `{{company}}`: `{{ contact.company }}`
+- `{{unsubscribe_url}}`: `{{ unsubscribe_link }}`
+- `{{preferences_url}}`: none, so take the "Email settings" link out
+
+### SendGrid
+
+- `{{first_name}}`: `{{insert first_name 'default=there'}}`
+- `{{last_name}}`: `{{insert last_name 'default='}}`
+- `{{company}}`: no standard tag
+- `{{unsubscribe_url}}`: `{{{unsubscribe}}}`
+- `{{preferences_url}}`: `{{{unsubscribe_preferences}}}`
+
+### Brevo
+
+- `{{first_name}}`: `{{ contact.FIRSTNAME }}`
+- `{{last_name}}`: `{{ contact.LASTNAME }}`
+- `{{company}}`: no standard tag
+- `{{unsubscribe_url}}`: `{{ unsubscribe }}`
+- `{{preferences_url}}`: `{{ update_profile }}`
+
+### Marketo
+
+- `{{first_name}}`: `{{lead.First Name:default=there}}`
+- `{{last_name}}`: `{{lead.Last Name}}`
+- `{{company}}`: `{{Company.Company Name}}`
+- `{{unsubscribe_url}}`: `{{system.unsubscribeLink}}`
+- `{{preferences_url}}`: none, so take the "Email settings" link out
+
+Copy a tag exactly, with its spaces and signs. Never guess one. A wrong tag reaches readers as code, and a wrong unsubscribe tag leaves them no way out. Where it says "no standard tag", ask for the name of the person's own field, or write the sentence without it.
+
+## Where the HTML goes, and what to tell the person
+
+Menus move, so if a step is not there, look for a way to paste custom HTML.
+
+- **Klaviyo:** a new template or campaign, HTML editor.
+- **Mailchimp:** a new template, code your own, paste in code. Mailchimp also wants the audience's own address in the footer. `*|LIST:ADDRESSLINE|*` prints it, in place of the whole address line.
+- **HubSpot:** design tools, a new HTML file for email. HubSpot refuses a coded template without the address from its own settings, so use this in the footer: `{{ site_settings.company_name }}, {{ site_settings.company_street_address_1 }}, {{ site_settings.company_city }}, {{ site_settings.company_state }} {{ site_settings.company_zip }}, {{ site_settings.company_country }}`. The word for a missing name is set in HubSpot.
+- **SendGrid:** a new marketing design, code editor. These unsubscribe tags are for Marketing Campaigns, not for the email API.
+- **Brevo:** a new template, paste your code. The word for a missing name is set in Brevo.
+- **Marketo:** a new email template, HTML.
+- **Another tool:** leave the five plain fields in, and list them for the person to swap for the tool's own tags. If they tell you the tags, swap them all.
+
+Most tools ask for the subject and preview text in their own fields, so give those to the person on their own lines.

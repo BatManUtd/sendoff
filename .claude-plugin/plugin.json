@@ -1,10 +1,20 @@
 {
   "name": "sendoff",
   "displayName": "Sendoff: Email Design",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Say what your email is about and see it in ten designs side by side, with your words already in them. Pick one and get HTML that is ready for Klaviyo, Mailchimp, HubSpot, SendGrid, Brevo or Marketo, in your own brand, checked before you send. It needs no account and never sends anything itself.",
-  "author": { "name": "Anand" },
+  "author": {
+    "name": "Anand"
+  },
   "license": "MIT",
-  "icon": "./assets/icon.png",
-  "keywords": ["email", "newsletter", "html email", "email template", "email design", "email marketing", "brand guidelines"]
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": [
+    "email",
+    "newsletter",
+    "html email",
+    "email template",
+    "email design",
+    "email marketing",
+    "brand guidelines"
+  ]
 }
