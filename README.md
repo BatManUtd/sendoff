@@ -29,7 +29,7 @@ Pictures and logos in an email load from the links that you give, as in any emai
 
 ## Early version
 
-This is version 0.2.1, built in the open. Tell me what you'd change and which email tool is missing by opening an issue in this repository.
+This is version 0.2.2, built in the open. Tell me what you'd change and which email tool is missing by opening an issue in this repository.
 
 ## License
 
