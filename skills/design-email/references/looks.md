@@ -21,6 +21,7 @@ The other values, unless a look below changes them:
 - TITLE, the headline and bold words: DEEP. BUTTON: ACCENT with BUTTONINK `#ffffff`. BAR: ACCENT.
 - FONT: `Arial,Helvetica,sans-serif`, and `Georgia,'Times New Roman',serif` in looks 4, 6 and 9, where the headline is `font-weight:normal`.
 - On a table, write `align="ALIGN"` only in a centered look, and leave it out in the others.
+- SPACE, in an empty cell: the HTML code for a space that does not break. Outlook drops a cell without it.
 - WIDTH: 600, and 540 in look 9. INNER: WIDTH minus twice SIDE. COLUMN: INNER divided by the number of points, rounded down.
 
 ## What makes each look its own
@@ -32,7 +33,7 @@ The other values, unless a look below changes them:
 5. **Big statement:** BRAND and HEADLINE sit on BRIGHT. BUTTON and BAR are DEEP, and the bar is as wide as its column.
 6. **Invitation:** the big table has `border:10px solid DEEP`, so INNER is 20 less. DATE comes after BRAND.
 7. **Step by step:** a GAP of BRIGHT 4px high under BRAND, then the usual 28px GAP. Use STEPS in place of POINTS.
-8. **Night:** GROUND is DEEP everywhere, footer aside, INK `#e9e6ee`, TITLE white, SOFT `#c9d3d8`. Links, BAR and BUTTON are BRIGHT, with DEEP words on the button. PAGE is darker than DEEP, with a brand too.
+8. **Night:** GROUND is DEEP everywhere, footer aside, INK `#e9e6ee`, TITLE white, SOFT `#c9d3d8`. Links in TEXT, BAR and BUTTON are BRIGHT, with DEEP words on the button. PAGE is darker than DEEP, with a brand too.
 9. **Letter:** a STRIPE at the very top.
 10. **Clean banner:** BRAND sits on DEEP with white words.
 
@@ -76,19 +77,19 @@ Every part is one row. CONTENT is what the list under it gives:
 <b style="font-size:19px;color:TITLE">[COMPANY]</b>
 ```
 
-**HEADLINE**:
+**HEADLINE**. Leave the class out when HEAD is 32 or less:
 
 ```html
 <h1 class="big" style="margin:0;font-family:FONT;font-size:HEADpx;line-height:1.14;color:TITLE">[HEADLINE]</h1>
 ```
 
-**TEXT**: the words, with `<br><br>` between paragraphs. A link is `<a href="[LINK]" style="color:ACCENT">words</a>`.
+**TEXT**: the words, with `<br><br>` between paragraphs. Links are in ACCENT.
 
-**VIDEO**. For a plain picture, take out both links and the words "Watch the video":
+**VIDEO**. Link both the picture and the words "▶ Watch the video" to the page where the video plays. That link is bold and in SOFT. For a plain picture, leave out the links and those words:
 
 ```html
-<a href="[VIDEO PAGE]"><img src="[PICTURE]" width="INNER" alt="[WHAT IT SHOWS]" style="display:block;width:100%;max-width:INNERpx;height:auto;border:0;border-radius:10px"></a>
-<p style="margin:0;padding-top:10px;font-size:14px;line-height:1.5;color:SOFT"><a href="[VIDEO PAGE]" style="color:SOFT;font-weight:bold">&#9654;&#xFE0E; Watch the video</a><br>[CAPTION]</p>
+<img src="[PICTURE]" width="INNER" alt="[WHAT IT SHOWS]" style="display:block;width:100%;max-width:INNERpx;height:auto;border:0;border-radius:10px">
+<p style="margin:0;padding-top:10px;font-size:14px;line-height:1.5;color:SOFT">▶ Watch the video<br>[CAPTION]</p>
 ```
 
 **POINTS**. The middle four lines are one point, so write them once for each. No line break or space between points:
@@ -96,7 +97,7 @@ Every part is one row. CONTENT is what the list under it gives:
 ```html
 <!--[if mso]><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><![endif]-->
 <!--[if mso]><td valign="top" width="COLUMN"><![endif]--><div class="col" style="display:inline-block;vertical-align:top;width:100%;max-width:COLUMNpx"><div style="padding:0 14px 16px 0;font-size:15px;line-height:1.5">
-<table role="presentation" width="36" align="ALIGN" cellpadding="0" cellspacing="0"><tr><td height="4" bgcolor="BAR" style="height:4px;font-size:0;line-height:0">&nbsp;</td></tr></table>
+<table role="presentation" width="36" align="ALIGN" cellpadding="0" cellspacing="0"><tr><td height="4" bgcolor="BAR" style="height:4px;font-size:0;line-height:0">SPACE</td></tr></table>
 <div style="padding-top:10px"><b style="color:TITLE">[POINT]</b><br>[DETAIL]</div>
 </div></div><!--[if mso]></td><![endif]-->
 <!--[if mso]></tr></table><![endif]-->
@@ -122,26 +123,22 @@ In a centered look use `padding:0 7px 16px`.
 <i style="font-size:21px;line-height:1.45;color:TITLE">[QUOTE]</i><br><b style="font-size:14px">[NAME, ROLE]</b>
 ```
 
-**BUTTON**:
+**BUTTON**. The words are a link with the style `display:inline-block;padding:15px 30px;font-family:FONT;font-size:16px;line-height:1.3;font-weight:bold;color:BUTTONINK;text-decoration:none`:
 
 ```html
-<table role="presentation" align="ALIGN" cellpadding="0" cellspacing="0"><tr><td align="center" bgcolor="BUTTON" style="border-radius:ROUNDpx;mso-padding-alt:15px 30px"><a href="[BUTTON LINK]" style="display:inline-block;padding:15px 30px;font-family:FONT;font-size:16px;line-height:1.3;font-weight:bold;color:BUTTONINK;text-decoration:none">[BUTTON]</a></td></tr></table>
+<table role="presentation" align="ALIGN" cellpadding="0" cellspacing="0"><tr><td align="center" bgcolor="BUTTON" style="border-radius:ROUNDpx;mso-padding-alt:15px 30px">[BUTTON]</td></tr></table>
 ```
 
 **SIGNATURE**: the sender's name, a line break, then role and company.
 
-**FOOTER**, on PAGE, with `padding:24px SIDEpx`, `font-size:13px` and SOFT words:
-
-```html
-[COMPANY, POSTAL ADDRESS]<br>[WHY THEY GET THIS EMAIL]<br><a href="UNSUBSCRIBE" style="color:SOFT">Unsubscribe</a> &middot; <a href="PREFERENCES" style="color:SOFT">Email preferences</a>
-```
+**FOOTER**, on PAGE, with `padding:24px SIDEpx`, `font-size:13px` and SOFT words and links, holds three lines: the company and postal address, why the reader gets this email, and the links "Unsubscribe · Email preferences". Those two go to the UNSUBSCRIBE and PREFERENCES tags of the email tool.
 
 **DIVIDER** is a normal part that holds `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">`, a GAP 1px high in `#d5dee2`, and `</table>`.
 
 **GAP**, a row of its own:
 
 ```html
-<tr><td height="28" bgcolor="GROUND" style="height:28px;font-size:0;line-height:0">&nbsp;</td></tr>
+<tr><td height="28" bgcolor="GROUND" style="height:28px;font-size:0;line-height:0">SPACE</td></tr>
 ```
 
 **STRIPE**: one row that holds a table with 20 cells of 5% width, each like GAP and 8px high, in ACCENT, GROUND, DEEP, GROUND over and over.

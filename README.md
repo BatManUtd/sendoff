@@ -18,4 +18,4 @@ Say what your email is about, and see it in ten looks side by side with your own
 
 Sendoff designs and checks emails. It does not send them, hold contact lists or measure opens. The plugin is three written skills with no code that runs, no server, no account and no tracking, and it sends nothing anywhere. No design looks the same in every inbox, so send yourself a test first.
 
-This is an early version, 0.3.0, built in the open under the MIT license. Tell me what you would change by opening an issue in this repository.
+This is an early version, 0.3.1, built in the open under the MIT license. Tell me what you would change by opening an issue in this repository.

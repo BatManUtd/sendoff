@@ -11,7 +11,7 @@ Works on any HTML email. Read the whole HTML, the subject and the preview text, 
 
 - **Unsubscribe:** a marketing email has an unsubscribe link that goes to a real address or to the email tool's own tag. A one-to-one email needs none.
 - **Links:** none is empty, `#`, or a test or example address.
-- **Tags:** every merge tag belongs to the email tool they use. The usual ones are in the `design-email` skill, in `tags.md`. Ask about one you don't know.
+- **Tags:** every merge tag belongs to the email tool they use. The usual ones are in the `tags` file of the `design-email` skill. Ask about one you don't know.
 - **Unfinished text:** no `[NAME]`, `XX`, "lorem ipsum", "TBD", "Hi ," or "undefined".
 - **Dates:** work out the weekday of every date that names one. No date or time is impossible, and no offer ends before the email goes out.
 - **Facts that disagree:** two prices, dates or names for the same thing. Ask which one is right.
@@ -27,7 +27,7 @@ Works on any HTML email. Read the whole HTML, the subject and the preview text, 
 - **Faint or small text:** pale gray on white, white on yellow, or under 13 pixels.
 - **Size:** Gmail cuts off an email over about 102 KB.
 - **Layout:** flexbox, grid and outside stylesheets break in older Outlook.
-- **The reader:** the point is clear in the first two lines, there is one main thing to do, the spelling is right, and the words fit `email-brand.md` if there is one.
+- **The reader:** the point is clear in the first two lines, there is one main thing to do, the spelling is right, and the words fit the brand file if there is one.
 
 ## Report
 

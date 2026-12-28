@@ -5,7 +5,7 @@ description: Set up or change the brand guidelines that emails follow, meaning c
 
 # Brand guidelines for email
 
-Keep the brand in one short file, `email-brand.md`, in the working folder. The `design-email` skill uses it for every look.
+Keep the brand in one short text file called `email-brand` in the working folder. The `design-email` skill uses it for every look.
 
 ## Make it
 

@@ -1,7 +1,7 @@
 {
   "name": "sendoff",
   "displayName": "Sendoff: Email Design",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Say what your email is about and see it in ten looks side by side, with your words already in them. Pick one and get HTML that is ready for Klaviyo, Mailchimp, HubSpot, SendGrid, Brevo or Marketo, in your own brand, checked before you send. It needs no account and never sends anything itself.",
   "author": {
     "name": "Anand"
