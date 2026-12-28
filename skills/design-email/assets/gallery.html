@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choose a look for your email</title>
+<style>
+:root{--so-bg:#f6f1f4;--so-ink:#2a1023;--so-mute:#6d5a68;--so-card:#fff;--so-line:#e4d9e0;--so-go:#c9341a}
+@media(prefers-color-scheme:dark){:root{--so-bg:#1d0f19;--so-ink:#f7ecf2;--so-mute:#c3aebc;--so-card:#2a1824;--so-line:#46303e;--so-go:#ff8a72}}
+.so-page{margin:0;background:var(--so-bg);color:var(--so-ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.so-top{max-width:1668px;margin:0 auto;padding:36px 24px 0;box-sizing:border-box}
+.so-top h1{margin:0 0 6px;font-size:32px;line-height:1.15;letter-spacing:-.02em}
+.so-top>p{margin:0 0 22px;color:var(--so-mute);max-width:60ch}
+.so-inbox{display:flex;gap:14px;align-items:center;background:var(--so-card);border:1px solid var(--so-line);border-radius:14px;padding:14px 18px;max-width:760px;box-sizing:border-box}
+.so-inbox i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--so-go);color:var(--so-card);display:grid;place-items:center;font-style:normal;font-weight:700}
+.so-inbox div{min-width:0}.so-inbox b,.so-inbox span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.so-inbox span{color:var(--so-mute);font-size:14px}
+.so-list{list-style:none;max-width:1668px;margin:0 auto;padding:24px;display:grid;grid-template-columns:repeat(auto-fill,300px);gap:28px 24px;justify-content:start;box-sizing:border-box}
+.so-card{display:block;width:300px;color:inherit;text-decoration:none;border-radius:16px}
+.so-card:focus-visible,.so-full a:focus-visible{outline:3px solid var(--so-go);outline-offset:4px}
+.so-crop{display:block;height:400px;overflow:hidden;border-radius:16px;border:1px solid var(--so-line);background:#fff;transition:transform .25s,box-shadow .25s}
+.so-card:hover .so-crop{transform:translateY(-4px);box-shadow:0 18px 40px #2a102333}
+@media(max-width:680px){.so-list{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.so-crop{transition:none}.so-card:hover .so-crop{transform:none}}
+.so-mail{display:block;width:616px;transform:scale(.487);transform-origin:0 0;pointer-events:none}
+.so-meta{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:12px 4px 0}.so-meta>span:last-child{grid-column:1/-1;color:var(--so-mute);font-size:14px}
+.so-best{align-self:center;font-size:13px;font-weight:600;color:var(--so-go)}
+.so-full{display:none;position:fixed;inset:0;z-index:5;overflow:auto;background:var(--so-bg)}.so-full:target{display:block}
+.so-full header{position:sticky;top:0;display:flex;justify-content:space-between;gap:16px;padding:14px 24px;background:var(--so-card);border-bottom:1px solid var(--so-line)}
+.so-full header a{color:var(--so-go);font-weight:600}
+.so-page .col{box-sizing:border-box}@media(max-width:480px){.so-full .col{max-width:100%!important}.so-full .hl{font-size:32px!important}}
+</style>
+</head>
+<body class="so-page" id="so-top">
+<div class="so-top">
+<h1>Ten looks, your words</h1>
+<p>Open one to see it in full, then tell Claude its name or number. Your words stay the same in every look.</p>
+<div class="so-inbox"><i aria-hidden="true"><!--INITIAL--></i><div><b><!--SENDER--></b><b><!--SUBJECT--></b><span><!--PREHEADER--></span></div></div>
+</div>
+<ul class="so-list">
+<!--CARDS-->
+</ul>
+<!--SHEETS-->
+</body>
+</html>
