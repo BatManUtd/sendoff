@@ -17,8 +17,8 @@ Keep the brand in one file, `sendoff-brand.json`, in the working folder. The `de
 {
   "name": "Kestrel",
   "from_name": "Maya at Kestrel",
-  "logo_url": "https://example.com/logo.png",
-  "logo_on_dark_url": "https://example.com/logo-white.png",
+  "logo_url": "https://example.com/logo",
+  "logo_on_dark_url": "https://example.com/logo-white",
   "logo_width": 120,
   "colors": { "accent": "#0f6f8f", "deep": "#0f3a4e", "bg": "#e6f1f3", "pop": "#ffc629" },
   "font": "clean",

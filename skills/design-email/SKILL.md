@@ -75,7 +75,7 @@ Each design's file lists its colors. Replace every one of them, everywhere it ap
 For a logo, put this in place of `[COMPANY]`, with the width from the brand file. On a dark ground use the light logo, or keep the name in words when there is none:
 
 ```html
-<img src="https://example.com/logo.png" width="120" alt="Kestrel" style="display:block;width:120px;height:auto;border:0">
+<img src="https://example.com/logo" width="120" alt="Kestrel" style="display:block;width:120px;height:auto;border:0">
 ```
 
 In a centered design add `margin:0 auto` to its style.

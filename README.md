@@ -2,8 +2,6 @@
 
 Say what your email is about, and see it in ten designs side by side with your own words already in them. Pick one, and get HTML that is ready to paste into your email tool.
 
-![Ten email designs side by side, each holding the same words](assets/gallery.webp)
-
 ## What it does
 
 - **Design an email.** Claude writes it from your request and shows it in ten designs: Spotlight, Film first, Cards, Editorial, Big statement, Invitation, Step by step, Night, Letter and Clean banner. The best fit comes first.
@@ -31,7 +29,7 @@ Pictures and logos in an email load from the links that you give, as in any emai
 
 ## Early version
 
-This is version 0.2.0, built in the open. Tell me what you'd change and which email tool is missing by opening an issue in this repository.
+This is version 0.2.1, built in the open. Tell me what you'd change and which email tool is missing by opening an issue in this repository.
 
 ## License
 
