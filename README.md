@@ -1,36 +1,21 @@
 # Sendoff: Email Design
 
-Say what your email is about, and see it in ten designs side by side with your own words already in them. Pick one, and get HTML that is ready to paste into your email tool.
+Say what your email is about, and see it in ten looks side by side with your own words in them. Pick one, and get HTML that is ready for your email tool.
 
-## What it does
-
-- **Design an email.** Claude writes it from your request and shows it in ten designs: Spotlight, Film first, Cards, Editorial, Big statement, Invitation, Step by step, Night, Letter and Clean banner. The best fit comes first.
-- **Fit your email tool.** The HTML carries the right tags for names and unsubscribe links in Klaviyo, Mailchimp, HubSpot, SendGrid, Brevo and Marketo. Any other tool works with a plain version.
-- **Put a video in an email.** Inboxes do not play video, so the email shows a picture that opens the page where your video plays.
-- **Stay on brand.** Keep your colors, logo, footer, tone and words to avoid in one file that every design follows. One color is enough to start.
-- **Check before you send.** Claude goes through a list of what breaks emails: missing unsubscribe links, empty links, unfinished text, wrong merge tags, dates on the wrong weekday, faint text and more, in any HTML email.
+- **Design an email.** Claude writes it and shows it in ten looks: Spotlight, Film first, Cards, Editorial, Big statement, Invitation, Step by step, Night, Letter and Clean banner.
+- **Fit your email tool.** It puts in the right tags for names and unsubscribe links in Klaviyo, Mailchimp, HubSpot, SendGrid, Brevo and Marketo.
+- **Put a video in an email.** Inboxes do not play video, so the email shows a picture that opens the page where it plays.
+- **Stay on brand.** Keep your colors, logo, footer and tone in one file that every look follows. One color is enough to start.
+- **Check before you send.** Claude looks for missing unsubscribe links, empty links, unfinished text, wrong tags and dates on the wrong weekday, in any HTML email.
 
 ## Try it
 
-- "Write a launch email for our new app. We have a video, and it's for people on the waiting list. Show me the designs."
+- "Write a launch email for our new app. We have a video. Show me the looks."
 - "Invite our customers to a webinar on Thursday, January 14 at 2 PM. We use Mailchimp."
-- "Set up our email brand from this logo and these three old emails."
 - "Check this newsletter before I send it."
 
-## What it doesn't do
+## Good to know
 
-Sendoff designs and checks emails. It does not send them, hold contact lists or measure opens and clicks. Your email tool does that. No design looks the same in every inbox, so send yourself a test first.
+Sendoff designs and checks emails. It does not send them, hold contact lists or measure opens. The plugin is three written skills with no code that runs, no server, no account and no tracking, and it sends nothing anywhere. No design looks the same in every inbox, so send yourself a test first.
 
-## What it runs and what happens to your data
-
-Nothing runs. The plugin is three skills written in plain Markdown: instructions for Claude, ten ready-made designs and a list of email tool tags. It has no scripts, no server, no account and no tracking, and it sends nothing anywhere. Claude writes the email in your own chat or folder.
-
-Pictures and logos in an email load from the links that you give, as in any email.
-
-## Early version
-
-This is version 0.2.2, built in the open. Tell me what you'd change and which email tool is missing by opening an issue in this repository.
-
-## License
-
-MIT
+This is an early version, 0.3.0, built in the open under the MIT license. Tell me what you would change by opening an issue in this repository.

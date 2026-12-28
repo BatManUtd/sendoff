@@ -1,0 +1,147 @@
+# The ten looks
+
+Every look uses the parts further down with its own values. Words in capitals, such as DEEP, stand for a value.
+
+| Look | ACCENT | DEEP | PAGE | BRIGHT | ALIGN | SIDE | HEAD | ROUND |
+| - | - | - | - | - | - | - | - | - |
+| 1. Spotlight | #0f6f8f | #0f3a4e | #e6f1f3 | #ffc629 | left | 40 | 40 | 99 |
+| 2. Film first | #2f6d4a | #173b28 | #eaf2ec | #cde87a | center | 44 | 36 | 99 |
+| 3. Cards | #5b47a5 | #2c2159 | #efecf8 | #f4b6d2 | left | 28 | 30 | 10 |
+| 4. Editorial | #26262b | #17171a | #efeff1 | #e2e2e6 | center | 48 | 40 | 0 |
+| 5. Big statement | #0f6f8f | #0f3a4e | #e6f1f3 | #ffc629 | left | 40 | 54 | 0 |
+| 6. Invitation | #5b47a5 | #2c2159 | #efecf8 | #f4b6d2 | center | 44 | 36 | 4 |
+| 7. Step by step | #2f6d4a | #173b28 | #eaf2ec | #cde87a | left | 44 | 32 | 8 |
+| 8. Night | #5b47a5 | #2c2159 | #181231 | #f4b6d2 | left | 40 | 40 | 99 |
+| 9. Letter | #b83a1b | #4a1a10 | #fbeee8 | #ffb199 | left | 48 | 24 | 4 |
+| 10. Clean banner | #0f6f8f | #0f3a4e | #e6f1f3 | #ffc629 | left | 32 | 30 | 6 |
+
+The other values, unless a look below changes them:
+
+- GROUND, behind each part: `#ffffff`. INK, the words: `#24313a`. SOFT, small words: `#4d5c64`.
+- TITLE, the headline and bold words: DEEP. BUTTON: ACCENT with BUTTONINK `#ffffff`. BAR: ACCENT.
+- FONT: `Arial,Helvetica,sans-serif`, and `Georgia,'Times New Roman',serif` in looks 4, 6 and 9, where the headline is `font-weight:normal`.
+- On a table, write `align="ALIGN"` only in a centered look, and leave it out in the others.
+- WIDTH: 600, and 540 in look 9. INNER: WIDTH minus twice SIDE. COLUMN: INNER divided by the number of points, rounded down.
+
+## What makes each look its own
+
+1. **Spotlight:** BRAND, HEADLINE and VIDEO come first, on DEEP, with INK and TITLE white and SOFT `#c9d3d8`. BUTTON is BRIGHT with DEEP words.
+2. **Film first:** VIDEO comes before HEADLINE. Pictures run edge to edge: no side padding on that part, INNER is 600, square corners. The caption keeps the side padding.
+3. **Cards:** PAGE shows between the parts. Each part has `border-radius:14px`, 28px of padding at the top and bottom, and a GAP of PAGE 12px high before it. BRAND is a card on DEEP with white words. TEXT joins the card of HEADLINE, and SIGNATURE the card of the button: no gap and no top padding there, square corners where the two meet. POINTS gets 10px at the bottom. The big table's own ground is PAGE too. This spacing replaces the usual padding and the 28px GAP.
+4. **Editorial:** the big table has `border-top:6px solid DEEP`. BRAND is 24px and not bold, with a DIVIDER under it. BUTTON is white with DEEP words and `border:2px solid DEEP`. In POINTS, the number takes the place of the bar: `<div style="font-size:30px;line-height:1.2;color:TITLE">1</div>`.
+5. **Big statement:** BRAND and HEADLINE sit on BRIGHT. BUTTON and BAR are DEEP, and the bar is as wide as its column.
+6. **Invitation:** the big table has `border:10px solid DEEP`, so INNER is 20 less. DATE comes after BRAND.
+7. **Step by step:** a GAP of BRIGHT 4px high under BRAND, then the usual 28px GAP. Use STEPS in place of POINTS.
+8. **Night:** GROUND is DEEP everywhere, footer aside, INK `#e9e6ee`, TITLE white, SOFT `#c9d3d8`. Links, BAR and BUTTON are BRIGHT, with DEEP words on the button. PAGE is darker than DEEP, with a brand too.
+9. **Letter:** a STRIPE at the very top.
+10. **Clean banner:** BRAND sits on DEEP with white words.
+
+Where the ground changes from one part to the next, put a GAP of the new ground 28px high between them. The footer needs none.
+
+## The page
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[SUBJECT]</title>
+<style>@media(max-width:480px){.col{max-width:100%!important}.big{font-size:31px!important}}</style>
+</head>
+<body style="margin:0;padding:0;background-color:PAGE">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all">[PREVIEW TEXT]</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="PAGE"><tr><td align="center" style="padding:24px 8px">
+<!--[if mso]><table role="presentation" width="WIDTH" cellpadding="0" cellspacing="0"><tr><td><![endif]-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="GROUND" style="max-width:WIDTHpx;background-color:GROUND">
+PARTS
+</table>
+<!--[if mso]></td></tr></table><![endif]-->
+</td></tr></table>
+</body>
+</html>
+```
+
+## The parts
+
+Every part is one row. CONTENT is what the list under it gives:
+
+```html
+<tr><td align="ALIGN" bgcolor="GROUND" style="background-color:GROUND;padding:0 SIDEpx 24px;font-family:FONT;font-size:17px;line-height:1.6;color:INK">CONTENT</td></tr>
+```
+
+**BRAND**, with `padding:26px SIDEpx 20px`:
+
+```html
+<b style="font-size:19px;color:TITLE">[COMPANY]</b>
+```
+
+**HEADLINE**:
+
+```html
+<h1 class="big" style="margin:0;font-family:FONT;font-size:HEADpx;line-height:1.14;color:TITLE">[HEADLINE]</h1>
+```
+
+**TEXT**: the words, with `<br><br>` between paragraphs. A link is `<a href="[LINK]" style="color:ACCENT">words</a>`.
+
+**VIDEO**. For a plain picture, take out both links and the words "Watch the video":
+
+```html
+<a href="[VIDEO PAGE]"><img src="[PICTURE]" width="INNER" alt="[WHAT IT SHOWS]" style="display:block;width:100%;max-width:INNERpx;height:auto;border:0;border-radius:10px"></a>
+<p style="margin:0;padding-top:10px;font-size:14px;line-height:1.5;color:SOFT"><a href="[VIDEO PAGE]" style="color:SOFT;font-weight:bold">&#9654;&#xFE0E; Watch the video</a><br>[CAPTION]</p>
+```
+
+**POINTS**. The middle four lines are one point, so write them once for each. No line break or space between points:
+
+```html
+<!--[if mso]><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><![endif]-->
+<!--[if mso]><td valign="top" width="COLUMN"><![endif]--><div class="col" style="display:inline-block;vertical-align:top;width:100%;max-width:COLUMNpx"><div style="padding:0 14px 16px 0;font-size:15px;line-height:1.5">
+<table role="presentation" width="36" align="ALIGN" cellpadding="0" cellspacing="0"><tr><td height="4" bgcolor="BAR" style="height:4px;font-size:0;line-height:0">&nbsp;</td></tr></table>
+<div style="padding-top:10px"><b style="color:TITLE">[POINT]</b><br>[DETAIL]</div>
+</div></div><!--[if mso]></td><![endif]-->
+<!--[if mso]></tr></table><![endif]-->
+```
+
+In a centered look use `padding:0 7px 16px`.
+
+**STEPS**, one table row for each point:
+
+```html
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td width="50" valign="top" style="padding-bottom:18px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="34" height="34" align="center" bgcolor="ACCENT" style="border-radius:17px;color:#ffffff;font-family:FONT;font-size:16px;font-weight:bold">1</td></tr></table></td><td style="padding-bottom:18px;font-family:FONT;font-size:16px;line-height:1.5;color:INK"><b style="color:TITLE">[POINT]</b><br>[DETAIL]</td></tr></table>
+```
+
+**DATE**, with the day of the event:
+
+```html
+<table role="presentation" align="center" cellpadding="0" cellspacing="0" style="font-family:FONT;font-weight:bold"><tr><td align="center" bgcolor="ACCENT" style="padding:6px 28px;border-radius:8px 8px 0 0;color:#ffffff;font-size:15px">[MONTH]</td></tr><tr><td align="center" bgcolor="PAGE" style="padding:4px 28px 8px;border-radius:0 0 8px 8px;color:DEEP;font-size:44px;line-height:1.1">[DAY]</td></tr></table>
+```
+
+**QUOTE**:
+
+```html
+<i style="font-size:21px;line-height:1.45;color:TITLE">[QUOTE]</i><br><b style="font-size:14px">[NAME, ROLE]</b>
+```
+
+**BUTTON**:
+
+```html
+<table role="presentation" align="ALIGN" cellpadding="0" cellspacing="0"><tr><td align="center" bgcolor="BUTTON" style="border-radius:ROUNDpx;mso-padding-alt:15px 30px"><a href="[BUTTON LINK]" style="display:inline-block;padding:15px 30px;font-family:FONT;font-size:16px;line-height:1.3;font-weight:bold;color:BUTTONINK;text-decoration:none">[BUTTON]</a></td></tr></table>
+```
+
+**SIGNATURE**: the sender's name, a line break, then role and company.
+
+**FOOTER**, on PAGE, with `padding:24px SIDEpx`, `font-size:13px` and SOFT words:
+
+```html
+[COMPANY, POSTAL ADDRESS]<br>[WHY THEY GET THIS EMAIL]<br><a href="UNSUBSCRIBE" style="color:SOFT">Unsubscribe</a> &middot; <a href="PREFERENCES" style="color:SOFT">Email preferences</a>
+```
+
+**DIVIDER** is a normal part that holds `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">`, a GAP 1px high in `#d5dee2`, and `</table>`.
+
+**GAP**, a row of its own:
+
+```html
+<tr><td height="28" bgcolor="GROUND" style="height:28px;font-size:0;line-height:0">&nbsp;</td></tr>
+```
+
+**STRIPE**: one row that holds a table with 20 cells of 5% width, each like GAP and 8px high, in ACCENT, GROUND, DEEP, GROUND over and over.
