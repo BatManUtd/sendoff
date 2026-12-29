@@ -2,10 +2,10 @@
 
 One page that sketches the person's words in all ten looks, for choosing only. The email itself has more parts. Fill it in and save it as an HTML page called gallery:
 
-1. Put the words in the first five lines of the style, once. Use curly quotes inside them. The month and day are the event's date. Without an event, leave both empty.
+1. Put the words in the first five lines of the style, once. Use curly quotes inside them. The month and day are the one date that the email is about, and stay empty without one.
 2. Repeat the `section` for each look, with class `l1` to `l10` and its name.
 3. Give the best fit the class `best` too, so that it comes first.
-4. With a brand, put its colors in place of each look's own four, which are in the table of the `looks` file.
+4. With a brand, put its colors in place of each look's own four, which are in the table of the `looks` file. The page of look 8 is darker than DEEP. Then add this at the end of the style, with the values from "With a brand" there: `.m .g::before{background:ACCENT;color:ONACCENT;border:0}.l4 .e{border-color:ACCENT}.l5 .e .n,.l5 .e .h{background:ACCENT;color:ONACCENT}.l5 .g::before{background:DEEP;color:#fff}.l7 .v::before,.l6 .x::before{color:ONACCENT}`
 
 ```html
 <!doctype html>
@@ -55,4 +55,4 @@ h2{font-size:16px;margin:12px 0 0}
 </html>
 ```
 
-For an email with no picture, add `.v{display:none}.m{height:330px}` at the end of the style. For Arabic, Hebrew, Persian or Urdu, set `lang` and `dir="rtl"` on the first line.
+For an email with no picture, add `.v{display:none}.m{height:330px}` at the end of the style. For Arabic, Hebrew, Persian or Urdu, set `lang` and `dir="rtl"` on the `<html>` tag.

@@ -14,7 +14,7 @@ Start from what the person has: a brand book, a website they name, a logo, past 
 Write these lines, each only if you know it:
 
 - **Company** and **sender**, as they appear in the inbox.
-- **Colors:** accent for buttons and links, deep for headlines and dark grounds, page for the pale ground behind, bright for one highlight. Only accent is needed.
+- **Colors:** accent for buttons and links, deep for headlines and dark grounds, page for the pale ground behind, bright for one highlight. Only accent is needed. Note whether white or dark words are readable on it, at 4.5 to 1 or more.
 - **Logo:** its link, its width, and a light one for dark grounds. It has to be a PNG, JPG or GIF on the web.
 - **Font:** Arial, Georgia or Verdana, whichever is nearest. Inboxes rarely load a company's own font, so say so.
 - **Footer:** the postal address and why the reader gets the email.

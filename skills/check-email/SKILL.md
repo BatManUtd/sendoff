@@ -24,7 +24,8 @@ Works on any HTML email. Read the whole HTML, the subject and the preview text, 
 - **Subject:** about 40 characters, the point first, not all capitals.
 - **Picture descriptions:** each `alt` says what is in the picture.
 - **Link words:** "Click here" says nothing. A link that shows one site and opens another looks like fraud.
-- **Faint or small text:** pale gray on white, white on yellow, or under 13 pixels.
+- **Faint or small text:** words under 4.5 to 1 against their ground, or under 13 pixels. Work the contrast out. White on a bright brand color often fails.
+- **Dark mode:** no dark colors in the style, dark words left on a ground that turns dark, or a dark logo on a clear ground.
 - **Size:** Gmail cuts off an email over about 102 KB.
 - **Layout:** flexbox, grid and outside stylesheets break in older Outlook.
 - **The reader:** the point is clear in the first two lines, there is one main thing to do, the spelling is right, and the words fit the brand file if there is one.
